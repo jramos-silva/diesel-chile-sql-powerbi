@@ -1,5 +1,7 @@
 # ¿Cuánto cuesta el diésel según la región?
 
+[![CI](https://github.com/jramos-silva/diesel-chile-sql-powerbi/actions/workflows/ci.yml/badge.svg)](https://github.com/jramos-silva/diesel-chile-sql-powerbi/actions/workflows/ci.yml)
+
 Precio al público de los combustibles en las 16 regiones de Chile, desde 1994, con los datos que publica la Comisión Nacional de Energía (CNE). Python para cargar y limpiar, SQL para las preguntas y Power BI para mirarlo.
 
 ## Lo que encontré (datos hasta diciembre de 2026)
