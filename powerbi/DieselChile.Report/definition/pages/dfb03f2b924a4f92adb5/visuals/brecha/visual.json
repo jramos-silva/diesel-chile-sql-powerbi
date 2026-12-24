@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "brecha",
+  "position": {
+    "x": 856,
+    "y": 24,
+    "z": 0,
+    "width": 400,
+    "height": 672,
+    "tabOrder": 325
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Precios"
+                    }
+                  },
+                  "Property": "region"
+                }
+              },
+              "queryRef": "Precios.region",
+              "nativeQueryRef": "region",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Precios"
+                    }
+                  },
+                  "Property": "Brecha con RM 12 meses"
+                }
+              },
+              "queryRef": "Precios.Brecha con RM 12 meses",
+              "nativeQueryRef": "Brecha con RM 12 meses"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Precios"
+                  }
+                },
+                "Property": "Brecha con RM 12 meses"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Cuánto más cara que la RM ($/L, últimos 12 meses)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

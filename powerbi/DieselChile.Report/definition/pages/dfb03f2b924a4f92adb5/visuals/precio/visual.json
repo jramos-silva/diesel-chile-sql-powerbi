@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "precio",
+  "position": {
+    "x": 24,
+    "y": 24,
+    "z": 0,
+    "width": 400,
+    "height": 130,
+    "tabOrder": 242
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Precios"
+                    }
+                  },
+                  "Property": "Precio último mes"
+                }
+              },
+              "queryRef": "Precios.Precio último mes",
+              "nativeQueryRef": "Precio último mes"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Diésel, promedio regional del último mes'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

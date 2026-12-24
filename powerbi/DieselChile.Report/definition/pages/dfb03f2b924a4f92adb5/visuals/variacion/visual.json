@@ -1,0 +1,59 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "variacion",
+  "position": {
+    "x": 440,
+    "y": 24,
+    "z": 0,
+    "width": 400,
+    "height": 130,
+    "tabOrder": 284
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Precios"
+                    }
+                  },
+                  "Property": "Variación 12 meses"
+                }
+              },
+              "queryRef": "Precios.Variación 12 meses",
+              "nativeQueryRef": "Variación 12 meses"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Variación en 12 meses'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

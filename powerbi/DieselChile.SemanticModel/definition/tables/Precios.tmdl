@@ -1,0 +1,60 @@
+table Precios
+
+	measure 'Precio promedio' =
+			AVERAGE(Precios[precio])
+		formatString: \$#,0
+
+	measure 'Precio último mes' =
+			VAR fin = MAX(Precios[fecha])
+			RETURN CALCULATE([Precio promedio], Precios[fecha] = fin)
+		formatString: \$#,0
+
+	measure 'Variación 12 meses' =
+			VAR fin = MAX(Precios[fecha])
+			VAR antes = CALCULATE([Precio promedio], Precios[fecha] = EDATE(fin, -12))
+			RETURN DIVIDE([Precio último mes] - antes, antes)
+		formatString: +0.0%;-0.0%;0.0%
+
+	measure 'Brecha con RM 12 meses' =
+			VAR fin = CALCULATE(MAX(Precios[fecha]), REMOVEFILTERS(Precios))
+			VAR region = CALCULATE([Precio promedio], Precios[fecha] > EDATE(fin, -12))
+			VAR rm = CALCULATE([Precio promedio], REMOVEFILTERS(Precios[region], Precios[orden]), Precios[region] = "Metropolitana", Precios[fecha] > EDATE(fin, -12))
+			RETURN region - rm
+		formatString: +\$#,0;-\$#,0;\$0
+
+	column fecha
+		dataType: dateTime
+		formatString: yyyy-mm
+		summarizeBy: none
+		sourceColumn: fecha
+
+	column region
+		dataType: string
+		summarizeBy: none
+		sourceColumn: region
+
+	column orden
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: orden
+
+	column combustible
+		dataType: string
+		summarizeBy: none
+		sourceColumn: combustible
+
+	column precio
+		dataType: double
+		summarizeBy: none
+		sourceColumn: precio
+
+	partition Precios = m
+		mode: import
+		source =
+				let
+				    Origen = Csv.Document(Web.Contents("https://raw.githubusercontent.com/jramos-silva/diesel-chile-sql-powerbi/main/datos/precios.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Encabezados = Table.PromoteHeaders(Origen, [PromoteAllScalars = true]),
+				    Tipos = Table.TransformColumnTypes(Encabezados, {{"fecha", type date}, {"region", type text}, {"orden", Int64.Type}, {"combustible", type text}, {"precio", type number}}, "en-US")
+				in
+				    Tipos
