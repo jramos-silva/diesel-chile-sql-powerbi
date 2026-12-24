@@ -4,13 +4,13 @@
 
 Precio al público de los combustibles en las 16 regiones de Chile, desde 1994, con los datos que publica la Comisión Nacional de Energía (CNE). Python para cargar y limpiar, SQL para las preguntas y Power BI para mirarlo.
 
+![Panel de Power BI](resultados/panel.png)
+
 ## Lo que encontré (datos hasta diciembre de 2026)
 
 - **El diésel subió cerca de un 49 % en 12 meses** en la Región Metropolitana: de $979 a $1.459 el litro (47 % en el promedio de las regiones, que es lo que muestra el panel).
 - **Cargar en Magallanes costó en promedio $141 más por litro** que en la Metropolitana durante los últimos 12 meses; en Aysén, $124 más.
 - **La fuente tiene datos raros.** La bencina 93 en Valparaíso aparece a $2.403 en octubre de 2026, 54 % sobre la mediana del país. En Ñuble, el diésel de marzo de 2025 está 43 % arriba. No los borré ni los corregí: quedan listados en [resultados/01_calidad_datos.md](resultados/01_calidad_datos.md) para revisarlos antes de concluir algo sobre esos meses.
-
-![Panel de Power BI](resultados/panel.png)
 
 ## Consultas
 
