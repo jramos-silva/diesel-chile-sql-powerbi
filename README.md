@@ -1,41 +1,43 @@
-# ¿Cuánto cuesta el diésel según la región?
+# How much does diesel cost by region?
 
 [![CI](https://github.com/jramos-silva/diesel-chile-sql-powerbi/actions/workflows/ci.yml/badge.svg)](https://github.com/jramos-silva/diesel-chile-sql-powerbi/actions/workflows/ci.yml)
 
-Precio al público de los combustibles en las 16 regiones de Chile, desde 1994, con los datos que publica la Comisión Nacional de Energía (CNE). Python para cargar y limpiar, SQL para las preguntas y Power BI para mirarlo.
+Retail fuel prices in Chile's 16 regions since 1994, using data published by the National Energy Commission (CNE). Python to load and clean, SQL for the questions and Power BI to explore it. Prices are in Chilean pesos (CLP).
 
-![Panel de Power BI](resultados/panel.png)
+![Power BI dashboard (in Spanish)](resultados/panel.png)
 
-## Lo que encontré (datos hasta diciembre de 2026)
+## What I found (data up to December 2026)
 
-- **El diésel subió cerca de un 49 % en 12 meses** en la Región Metropolitana: de $979 a $1.459 el litro (47 % en el promedio de las regiones, que es lo que muestra el panel).
-- **Cargar en Magallanes costó en promedio $141 más por litro** que en la Metropolitana durante los últimos 12 meses; en Aysén, $124 más.
-- **La fuente tiene datos raros.** La bencina 93 en Valparaíso aparece a $2.403 en octubre de 2026, 54 % sobre la mediana del país. En Ñuble, el diésel de marzo de 2025 está 43 % arriba. No los borré ni los corregí: quedan listados en [resultados/01_calidad_datos.md](resultados/01_calidad_datos.md) para revisarlos antes de concluir algo sobre esos meses.
+- **Diesel rose about 49% in 12 months** in the Metropolitan Region: from $979 to $1,459 per liter (47% on the average of all regions, which is what the dashboard shows).
+- **A liter cost on average $141 more in Magallanes** than in the Metropolitan Region over the last 12 months; in Aysén, $124 more.
+- **The source has odd values.** 93-octane gasoline in Valparaíso shows $2,403 in October 2026, 54% above the national median. In Ñuble, diesel in March 2025 is 43% higher. I did not delete or correct them: they are listed in [resultados/01_calidad_datos.md](resultados/01_calidad_datos.md) to be checked before concluding anything about those months.
 
-## Consultas
+## Queries
 
-| Archivo | Pregunta |
+The queries and their results are written in Spanish.
+
+| File | Question |
 |---|---|
-| [01_calidad_datos.sql](sql/01_calidad_datos.sql) | ¿Qué precios se alejan demasiado de la mediana del país? |
-| [02_brecha_regional.sql](sql/02_brecha_regional.sql) | ¿Cuánto más cara es cada región que la Metropolitana? |
-| [03_variacion_anual.sql](sql/03_variacion_anual.sql) | ¿Cuánto cambió el precio en 12 meses? |
+| [01_calidad_datos.sql](sql/01_calidad_datos.sql) | Which prices are too far from the national median? |
+| [02_brecha_regional.sql](sql/02_brecha_regional.sql) | How much more expensive is each region than the Metropolitan Region? |
+| [03_variacion_anual.sql](sql/03_variacion_anual.sql) | How much did the price change in 12 months? |
 
-## Datos
+## Data
 
-Planilla "precios de combustibles líquidos en el país" de [estadísticas de hidrocarburos de la CNE](https://www.cne.cl/estadisticas/hidrocarburo/), con corte 2026-12-07. Una copia está en `datos/`. Son promedios simples por región: no pesan por cuántos litros vende cada estación.
+The liquid fuel prices spreadsheet from the [CNE hydrocarbon statistics](https://www.cne.cl/estadisticas/hidrocarburo/), as of 2026-12-07. A copy is in `datos/`. These are simple averages by region: they are not weighted by the liters each station sells.
 
-## Para correrlo
+## How to run it
 
-Con Python 3.12:
+With Python 3.12:
 
 ```bash
 pip install -r requirements.txt
-python ejecutar.py                          # arma datos/precios.db y precios.csv, y corre sql/
-python -m unittest discover -s tests -t .   # pruebas
+python ejecutar.py                          # builds datos/precios.db and precios.csv, and runs sql/
+python -m unittest discover -s tests -t .   # tests
 ```
 
-El panel está en [powerbi/DieselChile.pbip](powerbi/). Se abre con Power BI Desktop y lee `datos/precios.csv` desde este repositorio: hay que presionar **Actualizar** la primera vez.
+The dashboard is in [powerbi/DieselChile.pbip](powerbi/). It opens with Power BI Desktop and reads `datos/precios.csv` from this repository: press **Refresh** the first time.
 
-## Licencia
+## License
 
-El código es MIT ([LICENSE](LICENSE)); los datos son de la CNE.
+The code is MIT ([LICENSE](LICENSE)); the data belongs to the CNE.
